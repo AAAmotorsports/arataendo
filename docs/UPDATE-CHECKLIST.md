@@ -22,6 +22,7 @@
 - ヒーロー画像は `<picture>` で PC / スマホを分けています。差し替えは `img/hero-pc.jpg` と `img/hero-mobile.jpg` を置き換えるだけ。
 - トリミング微調整は CSS の `.hero picture img { object-position }` と、`@media (max-width: 768px)` 下のオーバーライドで。
 - 既存の karting 時代の写真（`bahrain-2021.jpg` ほか）はそのまま温存しています。将来ニュース・ギャラリーで使えます。
+- **LN4（ランド・ノリス関連）プレスキット写真**は、常設トップ・協賛・背景・サポーター限定ページには入れない。参戦発表記事に使う場合も、用途とクレジットを確認してから。
 
 ---
 
@@ -40,8 +41,17 @@
 ```
 ※ 承認されたチーム名・シリーズ名のみ使う。
 
+### トップ・ヒーローのコピー候補（発表後）
+チーム正式発表後は「**F4から、その先へ。**」をコピー候補に。
+その場合は `.hero-sub` を以下に差し替え：
+```html
+<p class="hero-sub only-ja">F4から、その先へ。<br>長期の目標はF1。まずは F4 で、一戦ずつ結果を積み重ねる。</p>
+<p class="hero-sub only-en">F4, and beyond.<br>Formula 1 is the long-term goal. Next step: F4, one race at a time.</p>
+```
+
 ### プロフィール 2026 ハイライト
 `.highlights` 内の 2026 セルを、公開範囲に合わせて更新。
+F4 移行発表後は「2027」セルを追加。
 
 ### 年別戦績 2026 行
 `<div class="race-row highlight">` の 2026 の行を、シーズン結果を踏まえて書き直し。
@@ -62,43 +72,72 @@
 
 ---
 
-## 3. ニュース記事の追加
+## 3. NEWS セクション
 
-現状は **セクションごと非表示**（`<section id="news" hidden>`）。
-最初の記事が決まったら以下を実施：
+NEWS は **自前発信**（参戦発表・レース報告）だけを載せる場所。
+現状は `<section id="news" hidden>` で非表示。
 
-1. `index.html` の `<section id="news" class="news" hidden>` の `hidden` を外す
-2. `.news-empty` ブロックを記事カードに置き換え
+最初の記事が決まったら：
+1. `<section id="news" class="news" hidden>` の `hidden` を外す
+2. `.news-empty` を記事カードに置き換え
 3. ナビの `<li hidden><a href="#news" …>` と、フッターの `<a href="#news" … hidden>` の `hidden` を外す
 
 記事フォーマット：日付・大会名・結果・写真1〜3枚・本人コメント・公式結果リンク。
-最初の投稿は参戦発表、以降はレース報告。
-
-**LN4 プレスキット**（https://www.ln4fusion.com/press）の写真は、各使用ごとに用途・クレジットを個別確認してから掲載。常設トップや協賛ページ、背景には入れない。
+サポーター限定の深い内容は NEWS ではなく `/supporters/` へ。
 
 ---
 
-## 4. パートナー掲載
+## 4. PRESS セクション（新規）
 
-現状は **セクションごと非表示**（`<section id="partners" hidden>`）。
-承認済みパートナーが揃ったら以下を実施：
+PRESS は **外部媒体の掲載実績** だけを載せる場所（NEWS とは分ける）。
+現状はレビュー用に **サンプル3件** を入れています。公開前に以下のいずれかを実施：
 
-1. `<section class="partners" id="partners" hidden>` の `hidden` を外す
-2. `.partners-empty` を、承認済みロゴ・社名・リンクのグリッドに置き換え
-3. ナビ・フッターの `#partners` リンクの `hidden` を外す
+- 本物の掲載実績がある場合：`.press-grid` 内の3件を差し替え、`.press-sample-banner` の `<div>` ごと削除
+- 掲載実績がない場合：`<section id="press" class="press" hidden>` にして、ナビ・フッターの `#press` リンクにも `hidden` を付ける
 
+PRESS に入れるのは **媒体名・掲載日・記事タイトル・元記事リンク** のみ。記事本文や媒体写真は転載しない。
+
+```html
+<a class="press-item" href="https://媒体サイト/記事URL" target="_blank" rel="noopener">
+  <span class="press-media">媒体名（例：AUTOSPORT web）</span>
+  <span class="press-meta">2027.03.15 · JP</span>
+  <span class="press-title only-ja">記事のタイトル（媒体掲載時のまま）</span>
+  <span class="press-title only-en">Article title (as published)</span>
+  <span class="press-link" data-ja="元記事を読む" data-en="Read original">元記事を読む</span>
+</a>
+```
+
+---
+
+## 5. パートナー掲載
+
+PARTNERS セクションは「**この先の挑戦を、ともに。**」の見出しと
+「協賛について相談する」CTA で構成。料金表・ランク表は掲載しない。
+
+承認済みパートナーが揃ったら、`.partners-head` の下に承認済み企業のロゴ・リンクのグリッドを追加（別途テンプレを用意）。
 掲載範囲（ロゴ・社名・リンク有無）はパートナー側と要確認。
 
 ---
 
-## 5. SNS / 外部リンク
+## 6. サポーター限定ページ（本番切替）
+
+現状、`supporters/` 配下は **UI プロトタイプ**です。
+本番で動かすにはサーバー側認証の追加が必要。詳細設計と切替手順は：
+
+→ **`docs/AUTH-ARCHITECTURE.md`** 参照（Cloudflare Workers + 共通パスワードの推奨構成）
+
+切替作業は Worker 1 本と Secret 設定で済む想定。公開サイト（GH Pages）は変更不要。
+
+---
+
+## 7. SNS / 外部リンク
 
 今回、Instagram 等の公式アカウントリンクは未掲載。
 運用アカウントが決まったら、フッターと `#contact` に追加。
 
 ---
 
-## 6. 問い合わせ先の確認
+## 8. 問い合わせ先の確認
 
 `#contact` の AAA motor sports 窓口：
 - Email: `info@arataendo.com`（改修前と同じ）
@@ -109,14 +148,16 @@ TEL や住所は現在の表示には含めていません。追加する場合�
 
 ---
 
-## 7. パスワードゲート
+## 9. パスワードゲート
 
-今の `index.html` にパスワードゲート（SHA-256 ハッシュ）が入っています。
+今の公開 `index.html` にパスワードゲート（SHA-256 ハッシュ）が入っています。
 正式公開のタイミングで、`<script>` と `<style id="gate-style">` のブロックを削除。
+
+サポーター限定ページ (`supporters/`) のパスワードはこれとは別物で、Cloudflare Worker の Secret として設定します（上記 §6 参照）。
 
 ---
 
-## 8. SEO / メタ
+## 10. SEO / メタ
 
 `<meta name="robots" content="noindex,nofollow">` を正式公開時に外す。
 `<title>` と `<meta name="description">` を公開用に整える（現状：「遠藤新太 — Arata Endo | Racing Driver」）。
@@ -125,7 +166,9 @@ OG / Twitter メタは `profile` タイプで「遠藤新太 — Arata Endo」�
 
 ---
 
-## 9. ドメインと配信
+## 11. ドメインと配信
 
 現状の `CNAME` は `arataendo.com`。
 `endoarata.com` でも運用する場合は、別途ドメイン設定と CNAME 戦略を確認。
+
+サポーター限定ページは `supporters.arataendo.com` を新たに Cloudflare に向ける想定（AUTH-ARCHITECTURE.md §切替手順 参照）。

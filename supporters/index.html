@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>サポーター限定ページ — 遠藤新太 / Arata Endo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="supporters.css">
+</head>
+<body>
+
+<div class="prototype-banner">
+  <strong>PROTOTYPE</strong>
+  <span class="only-ja">このページは画面プロトタイプです。本番ではサーバー側でパスワード検証と Cookie 発行を行い、記事・写真・PDF の直接URLも認証チェック経由で配信します。</span>
+  <span class="only-en">UI prototype only. In production, password verification, cookie issuance, and article / image / PDF delivery are all handled server-side.</span>
+</div>
+
+<header class="s-nav">
+  <a href="../" class="s-logo">ARATA<span class="red">.</span>ENDO <span class="s-logo-sub" data-ja="サポーター" data-en="Supporters">サポーター</span></a>
+  <div class="s-nav-right">
+    <div class="s-lang">
+      <button data-set-lang="ja" class="active">JA</button>
+      <span class="sep">/</span>
+      <button data-set-lang="en">EN</button>
+    </div>
+    <button id="logoutBtn" class="s-logout" hidden data-ja="ログアウト" data-en="Sign out">ログアウト</button>
+  </div>
+</header>
+
+<!-- LOGIN VIEW -->
+<main id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-head">
+      <p class="eyebrow" data-ja="協賛企業・サポーター限定" data-en="Partners & invited supporters only">協賛企業・サポーター限定</p>
+      <h1 class="login-title">
+        <span class="only-ja">サポーターログイン</span>
+        <span class="only-en">Supporter sign-in</span>
+      </h1>
+      <p class="login-lead only-ja">ご案内のパスワードを入力してください。</p>
+      <p class="login-lead only-en">Enter the password you were given.</p>
+    </div>
+    <form id="loginForm" class="login-form" autocomplete="off">
+      <label for="pw" class="field-label" data-ja="パスワード" data-en="Password">パスワード</label>
+      <input id="pw" type="password" autocomplete="current-password" required autofocus placeholder="••••••••">
+      <label class="remember">
+        <input id="remember" type="checkbox" checked>
+        <span class="only-ja">この端末ではしばらくログイン状態を保持する</span>
+        <span class="only-en">Stay signed in on this device</span>
+      </label>
+      <button type="submit" class="login-submit" data-ja="ログイン" data-en="Sign in">ログイン</button>
+      <p id="loginErr" class="err" aria-live="polite"></p>
+    </form>
+    <div class="login-foot">
+      <p class="only-ja">パスワードは AAA motor sports からご案内しています。<br>お手元にない方は <a href="mailto:info@arataendo.com?subject=Supporter%20access">info@arataendo.com</a> までご連絡ください。</p>
+      <p class="only-en">Passwords are issued by AAA motor sports. If you don't have one, contact <a href="mailto:info@arataendo.com?subject=Supporter%20access">info@arataendo.com</a>.</p>
+      <p class="hint only-ja">※ プロトタイプ：フォームに <code>preview</code> と入力してログインしてください。</p>
+      <p class="hint only-en">* Prototype: enter <code>preview</code> to sign in.</p>
+    </div>
+  </div>
+</main>
+
+<!-- REPORTS VIEW -->
+<main id="reportsView" hidden>
+  <div class="reports-head">
+    <p class="eyebrow" data-ja="サポーター限定レポート" data-en="Supporter-only reports">サポーター限定レポート</p>
+    <h1 class="reports-title">
+      <span class="only-ja">レポート一覧</span>
+      <span class="only-en">Reports</span>
+    </h1>
+    <p class="reports-lead only-ja">新太本人のレース後コメントと、AAA のレースレポートをまとめています。掲載許可のある写真は各レポート内に。</p>
+    <p class="reports-lead only-en">Arata's own post-race notes and AAA's race reports. Photos with publication permission are embedded inside each report.</p>
+  </div>
+
+  <ul class="reports-list">
+    <li>
+      <a class="report-card" href="report-sample-01.html">
+        <div class="r-tags">
+          <span class="tag tag-type" data-ja="レースレポート" data-en="Race report">レースレポート</span>
+          <span class="tag tag-sample">SAMPLE</span>
+        </div>
+        <span class="r-date">2026.05.18 · WSK Super Master Series Rd.3 — Sarno</span>
+        <h3 class="r-title only-ja">【サンプル】予選上位、決勝で接触。ドライ／ハーフウェットの難しい一戦。</h3>
+        <h3 class="r-title only-en">[Sample] Strong qualifying, contact in the final. A tough dry/half-wet weekend.</h3>
+        <p class="r-excerpt only-ja">新太コメント：「予選の感触は良かった。決勝1周目のターン2で押し出され、挽回は難しかった。次のラウンドにいい流れを持っていく。」</p>
+        <p class="r-excerpt only-en">From Arata: "Qualifying pace felt good. Pushed wide in Turn 2 on the opening lap of the final, hard to recover from there. I take the pace into the next round."</p>
+        <span class="r-read" data-ja="レポートを読む" data-en="Read the report">レポートを読む</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="report-card" href="report-sample-02.html">
+        <div class="r-tags">
+          <span class="tag tag-type" data-ja="レースレポート" data-en="Race report">レースレポート</span>
+          <span class="tag tag-sample">SAMPLE</span>
+        </div>
+        <span class="r-date">2026.04.14 · FIA Karting European Championship Rd.1 — Franciacorta</span>
+        <h3 class="r-title only-ja">【サンプル】FIA 欧州選手権 開幕戦。OK級デビューシーズンの立ち上がり。</h3>
+        <h3 class="r-title only-en">[Sample] FIA European Championship opener. Debut OK-class weekend of the season.</h3>
+        <p class="r-excerpt only-ja">AAA レポート：予選セグメント通算 P18。ヒートは平均 P14 で推移、決勝進出。本人コメントとチーム側所感を本文に。</p>
+        <p class="r-excerpt only-en">AAA report: qualifying P18. Heat finishes averaging P14 across the weekend, made the final. Arata's words and the team's read inside.</p>
+        <span class="r-read" data-ja="レポートを読む" data-en="Read the report">レポートを読む</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="report-card" href="report-sample-03.html">
+        <div class="r-tags">
+          <span class="tag tag-type" data-ja="オフシーズン" data-en="Off-season">オフシーズン</span>
+          <span class="tag tag-sample">SAMPLE</span>
+        </div>
+        <span class="r-date">2026.02.02 · Winter testing — Lonato</span>
+        <h3 class="r-title only-ja">【サンプル】プレシーズン・ロナートでのテストまとめ。</h3>
+        <h3 class="r-title only-en">[Sample] Pre-season testing at Lonato — what we learned.</h3>
+        <p class="r-excerpt only-ja">新太コメント：「気温が低いコンディションで、タイヤの入り方の違いを一番見た。」AAA 側からは機材セッティングの方向性と、シーズン前半の重点ラップについて共有。</p>
+        <p class="r-excerpt only-en">From Arata: "Cold-track tyre warmup was the main thing I studied." AAA shares the setup direction and the key laps targeted for the first half of the season.</p>
+        <span class="r-read" data-ja="レポートを読む" data-en="Read the report">レポートを読む</span>
+      </a>
+    </li>
+  </ul>
+
+  <p class="list-note only-ja">※ 上記はすべてレビュー用のサンプルです。実データは本番環境で、サーバー側の認証を通した上で配信します。</p>
+  <p class="list-note only-en">* All entries above are sample placeholders for review. Real data ships behind server-side authentication in production.</p>
+</main>
+
+<footer class="s-foot">
+  <span>© <span id="year">2026</span> Arata Endo · Supporter area</span>
+  <a href="../" data-ja="公式サイトに戻る" data-en="Back to public site">公式サイトに戻る</a>
+</footer>
+
+<script src="supporters.js"></script>
+</body>
+</html>
