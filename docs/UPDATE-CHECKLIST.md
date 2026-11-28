@@ -3,22 +3,9 @@
 このサイトは「発表前に外に出していい内容」だけで組んでいます。
 下記は、発表のタイミングに合わせて差し替える／追加する項目です。
 
----
-
-## 0. 公開前に名称を確定
-
-いただいた指示文では **遠藤新た**（新=kanji、た=hiragana）と書かれていました。
-一方、改修前の `index.html` や過去の資料は **遠藤新太**（新太=kanji）表記です。
-現状は「遠藤 新た」で反映していますが、公開前にどちらが正式か必ず確定してください：
-
-- 日本語版の氏名表記（新た / 新太 / Arata — どれを前面に出すか）
-- ふりがな（えんどう あらた）
-- 英語版ローマ字（Arata Endo）
-
-該当箇所は `index.html` 内の以下：
-- hero の `.hero-name-ja`（1 箇所）
-- プロフィール本文の冒頭（1 箇所）
-- パートナー・お問い合わせセクションの「新たの挑戦」「新たの活動」（2 箇所）
+正式表記：
+- 日本語：**遠藤新太**（えんどう あらた）
+- 英語：**Arata Endo**
 
 ---
 
@@ -119,8 +106,9 @@
 ## 8. SEO / メタ
 
 `<meta name="robots" content="noindex,nofollow">` を正式公開時に外す。
-`<title>` と `<meta name="description">` を公開用に整える（例：「Arata Endo — Racing Driver / 遠藤 新た オフィシャルサイト」）。
-OG 画像・Twitter カードは別途用意（差し替え写真が出てから）。
+`<title>` と `<meta name="description">` を公開用に整える（現状：「遠藤新太 — Arata Endo | Racing Driver」）。
+OG / Twitter メタは `profile` タイプで「遠藤新太 — Arata Endo」を設定済。
+正式発表後、OG 画像（`og:image` / `twitter:image`、推奨 1200×630）を追加（例：`img/og.jpg`）。
 
 ---
 
