@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="F4 car photo placeholder — awaiting LN4 Fusion press approval">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111D36"/>
+      <stop offset="1" stop-color="#060B18"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2A45"/>
+      <stop offset="1" stop-color="#0B1428"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#182542"/>
+      <stop offset="0.5" stop-color="#223150"/>
+      <stop offset="1" stop-color="#182542"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <!-- track floor -->
+  <rect x="0" y="640" width="1600" height="260" fill="url(#track)"/>
+  <!-- kerbs -->
+  <g opacity="0.6">
+    <rect x="0" y="640" width="80" height="12" fill="#E10600"/>
+    <rect x="80" y="640" width="80" height="12" fill="#F2EEE5"/>
+    <rect x="160" y="640" width="80" height="12" fill="#E10600"/>
+    <rect x="240" y="640" width="80" height="12" fill="#F2EEE5"/>
+    <rect x="1280" y="640" width="80" height="12" fill="#E10600"/>
+    <rect x="1360" y="640" width="80" height="12" fill="#F2EEE5"/>
+    <rect x="1440" y="640" width="80" height="12" fill="#E10600"/>
+    <rect x="1520" y="640" width="80" height="12" fill="#F2EEE5"/>
+  </g>
+  <!-- centre line -->
+  <g opacity="0.3">
+    <rect x="200"  y="790" width="80" height="6" fill="#F2EEE5"/>
+    <rect x="380"  y="790" width="80" height="6" fill="#F2EEE5"/>
+    <rect x="560"  y="790" width="80" height="6" fill="#F2EEE5"/>
+    <rect x="740"  y="790" width="80" height="6" fill="#F2EEE5"/>
+    <rect x="920"  y="790" width="80" height="6" fill="#F2EEE5"/>
+    <rect x="1100" y="790" width="80" height="6" fill="#F2EEE5"/>
+    <rect x="1280" y="790" width="80" height="6" fill="#F2EEE5"/>
+  </g>
+
+  <!-- F4-like single-seater silhouette, side view, centred -->
+  <g transform="translate(400 400)">
+    <!-- front wing -->
+    <path d="M 0 180 L 80 180 L 120 170 L 140 180 L 140 210 L 20 215 Z" fill="url(#carBody)"/>
+    <!-- nose cone -->
+    <path d="M 120 140 L 260 150 L 300 180 L 140 180 Z" fill="url(#carBody)"/>
+    <!-- side pod -->
+    <path d="M 300 170 L 540 170 L 620 190 L 620 230 L 300 230 Z" fill="url(#carBody)"/>
+    <!-- side pod top -->
+    <path d="M 320 170 L 520 170 L 520 150 L 340 150 Z" fill="#182542"/>
+    <!-- cockpit halo-ish -->
+    <path d="M 360 110 L 520 110 Q 540 105 540 125 L 540 155 L 360 155 Z" fill="#060B18"/>
+    <!-- driver helmet suggestion -->
+    <ellipse cx="450" cy="120" rx="34" ry="30" fill="#1A2A45"/>
+    <rect x="420" y="112" width="60" height="12" fill="#060B18" opacity="0.7"/>
+    <!-- air intake / roll hoop -->
+    <path d="M 500 90 Q 530 90 540 115 L 540 155 L 500 155 Z" fill="#111D36"/>
+    <!-- rear end -->
+    <path d="M 620 170 L 720 170 L 760 210 L 760 230 L 620 230 Z" fill="url(#carBody)"/>
+    <!-- rear wing -->
+    <path d="M 720 110 L 820 110 L 840 130 L 820 150 L 720 150 Z" fill="url(#carBody)"/>
+    <path d="M 755 110 L 760 210" stroke="#060B18" stroke-width="6"/>
+    <!-- underbody shadow -->
+    <ellipse cx="420" cy="245" rx="430" ry="10" fill="#000" opacity="0.6"/>
+
+    <!-- front wheel -->
+    <g>
+      <circle cx="180" cy="230" r="58" fill="#060B18"/>
+      <circle cx="180" cy="230" r="40" fill="#111D36"/>
+      <circle cx="180" cy="230" r="20" fill="#223150"/>
+      <circle cx="180" cy="230" r="6" fill="#F2EEE5" opacity="0.5"/>
+    </g>
+    <!-- rear wheel -->
+    <g>
+      <circle cx="680" cy="230" r="68" fill="#060B18"/>
+      <circle cx="680" cy="230" r="48" fill="#111D36"/>
+      <circle cx="680" cy="230" r="22" fill="#223150"/>
+      <circle cx="680" cy="230" r="6" fill="#F2EEE5" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- placeholder frame + label -->
+  <rect x="24" y="24" width="1552" height="852" fill="none" stroke="#2E4169" stroke-width="2" stroke-dasharray="14 10" opacity="0.8"/>
+  <g transform="translate(60 60)">
+    <rect x="0" y="0" width="12" height="12" fill="#E10600"/>
+    <text x="24" y="12" font-family="monospace" font-size="18" letter-spacing="3" fill="#E10600">PREVIEW PLACEHOLDER</text>
+  </g>
+
+  <g transform="translate(60 820)">
+    <text font-family="'Zen Kaku Gothic New','Inter',sans-serif" font-size="22" fill="#F2EEE5">LN4 Fusion の F4 カラーリング</text>
+    <text y="30" font-family="'Zen Kaku Gothic New','Inter',sans-serif" font-size="16" fill="#8B96AB">プレビュー用・公開時の使用確認待ち / Preview only — awaiting LN4 Fusion credit &amp; use confirmation</text>
+  </g>
+</svg>
