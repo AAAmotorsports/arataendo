@@ -242,8 +242,9 @@ footer{background:var(--black);padding:3rem 2.4rem 2rem;border-top:1px solid var
   <ul class="nav-links" id="navLinks">
     <li><a href="#about" data-ja="プロフィール" data-en="Profile">プロフィール</a></li>
     <li><a href="#results" data-ja="戦績" data-en="Results">戦績</a></li>
-    <li><a href="#news" data-ja="ニュース" data-en="News">ニュース</a></li>
-    <li><a href="#partners" data-ja="パートナー" data-en="Partners">パートナー</a></li>
+    <!-- News/Partners nav links: un-hide when the sections carry real content -->
+    <li hidden><a href="#news" data-ja="ニュース" data-en="News">ニュース</a></li>
+    <li hidden><a href="#partners" data-ja="パートナー" data-en="Partners">パートナー</a></li>
     <li><a href="#contact" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
   </ul>
   <div class="nav-lang">
@@ -461,8 +462,9 @@ footer{background:var(--black);padding:3rem 2.4rem 2rem;border-top:1px solid var
   </div>
 </section>
 
-<!-- NEWS -->
-<section id="news" class="news">
+<!-- NEWS — hidden until we have a published news item.
+     To re-enable: remove `hidden` on this section AND on the matching <li hidden> in the nav above. -->
+<section id="news" class="news" hidden>
   <p class="section-label">03 — <span data-ja="ニュース" data-en="News">ニュース</span></p>
   <h2 class="section-title">
     <span data-ja="最新ニュース" data-en="Latest News">最新ニュース</span>
@@ -475,8 +477,9 @@ footer{background:var(--black);padding:3rem 2.4rem 2rem;border-top:1px solid var
   </div>
 </section>
 
-<!-- PARTNERS -->
-<section class="partners" id="partners">
+<!-- PARTNERS — hidden until an approved partner logo is ready.
+     To re-enable: remove `hidden` on this section AND on the matching <li hidden> in the nav above. -->
+<section class="partners" id="partners" hidden>
   <div class="partners-inner">
     <p class="section-label">04 — <span data-ja="パートナー" data-en="Partners">パートナー</span></p>
     <h2 class="section-title">
@@ -528,9 +531,7 @@ footer{background:var(--black);padding:3rem 2.4rem 2rem;border-top:1px solid var
     <span class="title">AAA motor sports</span>
     <span class="line only-ja">協賛・取材のお問い合わせ窓口</span>
     <span class="line only-en">Contact point for sponsorship and press</span>
-    <span class="mail"><a href="mailto:info@kidskart.org?subject=Arata%20Endo%20Inquiry">info@kidskart.org</a></span>
-    <span class="meta only-ja">TEL 092-927-1177　|　〒818-0024 福岡県筑紫野市大字原田1338　エーワンサーキット内</span>
-    <span class="meta only-en">TEL +81-92-927-1177　|　A-One Circuit, 1338 Harada, Chikushino-shi, Fukuoka 818-0024, Japan</span>
+    <span class="mail"><a href="mailto:info@arataendo.com?subject=Arata%20Endo%20Inquiry">info@arataendo.com</a></span>
   </div>
 </section>
 
@@ -545,8 +546,8 @@ footer{background:var(--black);padding:3rem 2.4rem 2rem;border-top:1px solid var
       <h4 data-ja="サイトメニュー" data-en="Navigate">サイトメニュー</h4>
       <a href="#about" data-ja="プロフィール" data-en="Profile">プロフィール</a>
       <a href="#results" data-ja="戦績" data-en="Results">戦績</a>
-      <a href="#news" data-ja="ニュース" data-en="News">ニュース</a>
-      <a href="#partners" data-ja="パートナー" data-en="Partners">パートナー</a>
+      <a href="#news" data-ja="ニュース" data-en="News" hidden>ニュース</a>
+      <a href="#partners" data-ja="パートナー" data-en="Partners" hidden>パートナー</a>
       <a href="#contact" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a>
     </div>
   </div>
